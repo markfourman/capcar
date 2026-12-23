@@ -1,0 +1,63 @@
+rules_version = '2';
+
+// Made by "npm run rules". Paste this into the Firebase console: Firestore Database > Rules > Publish.
+// Players may only write their own row, only in the right shape, and only to improve it.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // the best score anyone could plausibly send: thousandths of a second, or minus centimetres for Endless
+    function low() {
+      return {
+        'hc-first-cut': 6200,
+        'hc-pop-quiz': 4836,
+        'hc-loop-club': 8060,
+        'hc-light-show': 4960,
+        'hc-colour-swap': 7130,
+        'hc-wrecking-yard': 5084,
+        'hc-switchback': 5208,
+        'hc-hot-air': 5332,
+        'hc-crumble': 5766,
+        'hc-lock-and-key': 6200,
+        'hc-grinder': 5518,
+        'hc-full-send': 5332,
+        'hc-wall-street': 5580,
+        'hc-pinball': 6572,
+        'hc-lift-off': 5580,
+        'hc-double-cross': 6200,
+        'hc-clockwork': 5766,
+        'hc-ice-breaker': 7564,
+        'hc-hells-kitchen': 8122,
+        'hc-cap-it-off': 8370,
+        'tr-sky': 28807,
+        'tr-ocean': 39233,
+        'tr-space': 50047,
+        'tr-sky-hard': 46440,
+        'tr-ocean-hard': 52853,
+        'tr-space-hard': 59493,
+        'tr-sky-endless': -50000000,
+        'tr-ocean-endless': -50000000,
+        'tr-space-endless': -50000000
+      };
+    }
+
+    function fits(board, d) {
+      return d.keys().hasOnly(['name', 'v', 'car', 'at'])
+        && d.keys().hasAll(['name', 'v', 'car', 'at'])
+        && d.name is string && d.name.matches('^[A-Z0-9]{3,8}$')
+        && d.v is int && d.v >= low()[board] && d.v < 3600000
+        && d.car is string && d.car.matches('^[a-z]{2,10}$')
+        && d.at == request.time;
+    }
+
+    match /boards/{board}/scores/{player} {
+      allow get: if true;
+      allow list: if request.query.limit <= 25;
+      allow create: if request.auth != null && request.auth.uid == player
+        && board in low() && fits(board, request.resource.data);
+      allow update: if request.auth != null && request.auth.uid == player
+        && board in low() && fits(board, request.resource.data)
+        && request.resource.data.v <= resource.data.v;
+      allow delete: if request.auth != null && request.auth.uid == player;
+    }
+  }
+}

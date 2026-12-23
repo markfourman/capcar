@@ -1,0 +1,28 @@
+{
+  "name": "capcar",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Phone-first 3D driving, jumping and drifting platformer",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node test/check.mjs && node test/hardcore.mjs && node test/online.mjs",
+    "preview": "vite preview",
+    "rules": "node tools/make-rules.mjs",
+    "app": "npm run build && cap sync android",
+    "icons": "capacitor-assets generate --android --iconBackgroundColor '#0b1020' --splashBackgroundColor '#0b1020'"
+  },
+  "dependencies": {
+    "three": "0.187.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/app": "^8.0.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/assets": "^4.0.0"
+  }
+}

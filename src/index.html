@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+This page bundles three.js (https://threejs.org).
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+The menus use the Barlow fonts, copyright 2017 The Barlow Project Authors, under the SIL Open Font License 1.1.
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Capcar: a fast, tough 3D racing platformer. Twenty puzzle courses, nine rides and an online leaderboard.">
+<meta property="og:title" content="Capcar">
+<meta property="og:image" content="https://markfourman.github.io/capcar/assets/cover.png">
+<title>Capcar</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="pad"></div>
+
+<div id="hud">
+  <div id="progress"><i></i></div>
+  <div id="timer">0:00.00</div>
+  <div id="speed"><b>0</b><small>km/h</small><div class="flow"><i></i></div><span>Racing line</span></div>
+  <div id="tries"></div>
+  <button id="retry-btn" aria-label="Retry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500"/></svg></button>
+  <div id="toast"><b></b><span></span></div>
+  <div id="cue"><span></span><i></i></div>
+  <div id="judge" role="status"></div>
+  <button id="pause-btn" aria-label="Pause"></button>
+  <div id="stick"><b></b></div>
+  <div id="drift" class="btn">DRIFT</div>
+  <div id="jump" class="btn">JUMP</div>
+</div>
+
+<section id="title" class="screen">
+  <header><h1>CAP<span>CAR</span></h1></header>
+  <div class="dock">
+    <button class="main" id="play"><span><small></small><b></b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5l15 8.5-15 8.5z"/></svg></button>
+    <div id="modes"></div>
+    <div class="row">
+      <button class="plain" id="open-garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-3.5l2.4-5.2A2 2 0 0 1 7.2 6h9.6a2 2 0 0 1 1.8 1.3L21 12.500V16zM3.500 12h17M6 16v2.500M18 16v2.500"/></svg>Garage</button>
+      <button class="plain" id="open-board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500c0 3 1.500 5 4 5M17 6h3.500c0 3-1.500 5-4 5M12 15v4M8 20h8"/></svg>Scores</button>
+      <button class="plain" id="open-settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg>Settings</button>
+    </div>
+  </div>
+</section>
+
+<section id="levels" class="screen dim">
+  <div class="bar">
+    <button class="icon" data-go="title" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="mode-name"></h2>
+    <button class="chip" id="levels-garage"><img alt=""><span></span></button>
+    <button class="icon" id="levels-board" aria-label="Scores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500c0 3 1.500 5 4 5M17 6h3.500c0 3-1.500 5-4 5M12 15v4M8 20h8"/></svg></button>
+  </div>
+  <div id="tabs"></div>
+  <p class="hint" id="mode-hint"></p>
+  <div id="cards"></div>
+</section>
+
+<section id="garage" class="screen dim">
+  <div class="bar"><button class="icon" id="garage-back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Garage</h2></div>
+  <p class="hint">All nine drive the same, so best times stay fair. Each one has its own sound.</p>
+  <div id="rides"></div>
+  <button class="main mid" id="garage-done">Done</button>
+</section>
+
+<section id="board" class="screen dim">
+  <div class="bar"><button class="icon" id="b-back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Scores</h2></div>
+  <div class="pick">
+    <button class="icon" id="b-prev" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div><small id="b-group"></small><b id="b-name"></b></div>
+    <button class="icon" id="b-next" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <ol id="b-list"></ol>
+  <p class="hint" id="b-note" role="status"></p>
+  <form id="b-join" autocomplete="off">
+    <label for="b-tag">Racer tag</label>
+    <input id="b-tag" type="text" maxlength="8" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done">
+    <button class="plain" id="b-save">Join</button>
+  </form>
+  <p class="hint small" id="b-privacy">Your tag, times and car are public. Please don't use your real name. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="https://github.com/markfourman/capcar/issues" target="_blank" rel="noopener">Report a name</a></p>
+  <button class="plain quiet" id="b-forget">Delete my scores</button>
+</section>
+
+<section id="paused" class="screen dim">
+  <h2>Paused</h2>
+  <p class="hint" id="pause-note"></p>
+  <button class="main mid" id="resume">Resume</button>
+  <div class="row">
+    <button class="plain" id="restart">Restart</button>
+    <button class="plain" id="quit">Tracks</button>
+    <button class="plain" id="pause-settings">Settings</button>
+  </div>
+  <label class="opt zoom"><span>Camera<small>Left is close, right is wide.</small></span> <input type="range" id="p-zoom" min="0.7" max="1.8" step="0.05"></label>
+  <button class="plain" id="next-song">&#9835; <span id="song-name">Music</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</section>
+
+<section id="settings" class="screen dim">
+  <div class="panel">
+    <div class="bar"><button class="icon" id="settings-back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Settings</h2></div>
+    <div class="opt tall"><span>Songs<small>Original is the soundtrack the game started with.</small></span> <div class="seg" id="s-songs"></div></div>
+    <div class="opt tall"><span>Car sound<small>Every ride has its own.</small></span> <div class="seg" id="s-engine"></div></div>
+    <label class="opt">Music <input type="range" id="s-music" min="0" max="1" step="0.05"></label>
+    <label class="opt">Effects <input type="range" id="s-sfx" min="0" max="1" step="0.05"></label>
+    <label class="opt"><span>Camera<small>Left is close, right is wide.</small></span> <input type="range" id="s-zoom" min="0.7" max="1.8" step="0.05"></label>
+    <label class="opt">Mute everything <input type="checkbox" id="s-mute"></label>
+    <label class="opt"><span>Jump and drift help<small>Green strips, a count-in, and when to press.</small></span> <input type="checkbox" id="s-cues"></label>
+    <label class="opt"><span>Assist<small>Longer grace, kinder hazards. No S rank.</small></span> <input type="checkbox" id="s-assist"></label>
+    <div class="opt tall"><span>Graphics</span> <div class="seg" id="s-quality"></div></div>
+    <div class="opt tall"><span>Button size</span> <div class="seg" id="s-buttons"></div></div>
+    <label class="opt">Left-handed controls <input type="checkbox" id="s-lefty"></label>
+    <label class="opt"><span>Reduced motion<small>No blur, tilt or view stretch.</small></span> <input type="checkbox" id="s-motion"></label>
+    <label class="opt"><span>Arcade pixels<small>Puzzle only. A chunky 90s picture.</small></span> <input type="checkbox" id="s-pixels"></label>
+    <label class="opt"><span>Retro<small>Even chunkier pixels, all modes.</small></span> <input type="checkbox" id="s-retro"></label>
+  </div>
+  <button class="main mid" id="settings-done">Done</button>
+</section>
+
+<section id="results" class="screen">
+  <div id="r-rank" class="heavy"></div>
+  <div id="r-time" class="heavy"></div>
+  <div id="r-best" class="heavy"></div>
+  <p id="r-note"></p>
+  <button class="main mid" id="retry">Retry</button>
+  <div class="row">
+    <button class="plain" id="next">Next</button>
+    <button class="plain" id="r-board">Scores</button>
+    <button class="plain" id="r-tracks">Tracks</button>
+  </div>
+</section>
+
+<div id="loading">Loading…</div>
+<script src="firebase-config.js"></script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "appId": "io.github.markfourman.capcar",
+  "appName": "Capcar",
+  "webDir": "docs",
+  "backgroundColor": "#0b1020",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "hidden": true
+    }
+  }
+}
