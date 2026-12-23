@@ -30,7 +30,7 @@
 
 **Privacy policy:** https://markfourman.github.io/capcar/privacy.html
 
-**Contact email:** use your own. Google shows it publicly.
+**Contact email:** markfourman@proton.me. Google shows it publicly, so don't use your Gmail here.
 
 ## Pictures
 
@@ -74,11 +74,14 @@ Account deletion: players do not make an account with an email or password. If t
 
 ## Message for testers
 
-> Hey! I made a phone game called Capcar and I need 12 people with Android phones to test it so Google will let me publish it.
+Send this only after Google approves the test. Check that the link in step 2 matches the one on your **Testers** tab.
+
+> Hey! I made a phone game called Capcar and I need at least 12 people with Android phones to test it so Google will let me publish it.
 >
-> 1. Send me the email on your Google Play account.
-> 2. I'll send you a link. Open it, tap "Become a tester", then install the game.
-> 3. Please stay in the test and keep it installed for at least 14 days, even if you only play once or twice. If you leave early, my count starts again.
+> 1. Join my tester group with the same Google account you use on your phone: https://groups.google.com/g/crossdockarcade
+> 2. Then open this link and tap "Become a tester": https://play.google.com/apps/testing/io.github.markfourman.capcar
+> 3. Install the game from the link on that page.
+> 4. Please stay in the test and keep the game installed for at least 14 days, even if you only play once or twice.
 >
 > Tell me anything that feels too hard, looks broken or runs slowly, and which phone you have. Thank you!
 

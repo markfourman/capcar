@@ -5,21 +5,19 @@ GitHub Pages first, then the leaderboard, then Google Play. Each part works with
 ## 1. GitHub Pages
 
 1. On GitHub, make a **public** repository called `capcar`.
-2. Upload everything in this folder, including the `.github` folder. It holds the Android build.
+2. Unzip the project. Open the `capcar` folder, select everything **inside** it, and drag it onto the repository's upload page. Include the `.github` folder. It holds the Android build.
 3. **Settings → Pages → Deploy from a branch**, branch `main`, folder **`/docs`**.
 4. After a minute or two the game is at `https://markfourman.github.io/capcar/`.
 
 ## 2. Leaderboard (Firebase, free plan)
 
-In the [Firebase console](https://console.firebase.google.com/project/capcar-59e5a), project **capcar-59e5a**.
+In the [Firebase console](https://console.firebase.google.com/project/capcar-59e5a), project **capcar-59e5a**. The key is already in `docs/firebase-config.js`.
 
-1. Build → Authentication → Sign-in method → **Anonymous** → Enable.
-2. Build → Firestore Database → Create database → location `northamerica-northeast2` (Toronto) → **production mode**.
-3. Firestore Database → Rules. Replace everything with the contents of `firestore.rules`, then **Publish**. **If you published the rules from an earlier version, do this again.** The Hardcore tracks and the cars changed.
-4. Project settings (the gear) → General → Your apps → **Web** → register it as "Capcar" and copy the `apiKey`.
-5. On GitHub, open `docs/firebase-config.js`, tap the pencil, paste the key between the quotes, and commit.
+1. **Databases & Storage → Firestore** → create a database: **Standard edition**, database ID `(default)`, location `northamerica-northeast2` (Toronto), **production mode**. This is not the Realtime Database, which has a similar name. Leave that one locked and unused.
+2. In Firestore, open **Rules**. Replace everything with the contents of `firestore.rules`, then **Publish**.
+3. **Authentication → Sign-in method → Anonymous → Enable.**
 
-The key only says which project to use, so it is safe in public code. The rules protect the data. Do this step **before** building for Google Play, because the app carries a copy of that file.
+The key only says which project to use, so it is safe in public code. The rules protect the data. GitHub may still email you that it found a Google key. For this one, you can close the alert.
 
 To remove a bad tag: Firestore Database → Data → `boards` → the track → `scores` → delete the row.
 
@@ -47,10 +45,16 @@ Google only accepts updates signed with your key. This makes one in your browser
 
 ### Start the closed test
 
-1. In the [Play Console](https://play.google.com/console): **Create app** → name `Capcar`, **Game**, **Free**.
+1. In the [Play Console](https://play.google.com/console): **Create app** → name `Capcar`, package name `io.github.markfourman.capcar`, **Game**, **Free**. The package name is permanent and has to match exactly, or the upload is refused.
 2. Work through the setup list. The answers are in `store/listing.md`, and the pictures are in `store/`.
-3. **Test and release → Testing → Closed testing** → create a track. Add your testers' Google account emails, upload the `.aab`, and send it for review.
-4. Once Google approves it, send testers the opt-in link. Each one must open it, tap **Become a tester**, and install. There is a message to send them in `store/listing.md`.
+3. **Test and release → Testing → Closed testing → Manage track → Testers** tab. Choose **Google Groups** and enter `crossdockarcade@googlegroups.com`. Add an email address for feedback and save.
+4. On the same track, create a release, upload the `.aab`, and send it for review.
+5. Once the app shows as published, copy the opt-in link from the **Testers** tab. It can take a few hours to appear and start working.
+6. Send testers the message in `store/listing.md`. They have to join the group **before** they open the opt-in link.
+
+In the [group's settings](https://groups.google.com/g/crossdockarcade), let anyone join, and set **Who can view members** to managers only so testers' email addresses stay private.
+
+One group can serve both games, but each game counts its own testers. Everyone has to opt in to each game separately.
 
 Personal accounts opened after November 13, 2023 need at least 12 testers opted in for 14 days in a row before they can apply to go public (Google, n.d.-a). The days count from when the twelfth person joins, so ask a few extra in case someone drops out.
 
