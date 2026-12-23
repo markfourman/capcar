@@ -1,6 +1,6 @@
 {
   "name": "capcar",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "type": "module",
   "description": "Phone-first 3D driving, jumping and drifting platformer",
